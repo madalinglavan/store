@@ -1,0 +1,10 @@
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',sans-serif}
+body{background:#0a0a0a;color:#fff}
+header{background:#111;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+table{width:95%;margin:20px auto;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #222;text-align:center}
+#total{font-size:1.2em;text-align:center;margin-top:10px}
+#costuri-detalii{font-size:.95em;text-align:center;color:#ccc;margin-top:6px}
+.btns{display:flex;gap:12px;justify-content:center;margin:20px}
+button{background:#e50914;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+#goleste{background:#777}

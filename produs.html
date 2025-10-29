@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalii Produs | D-INK</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #0b0b0b;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #111;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo img {
+      height: 45px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+    #detalii-produs {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: #151515;
+      border-radius: 18px;
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.15);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    #detalii-produs img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+    .info {
+      flex: 1;
+      min-width: 300px;
+    }
+    .info h1 {
+      font-size: 1.8em;
+      color: #fff;
+      margin-bottom: 10px;
+      border-bottom: 2px solid #ff4747;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+    .pret {
+      font-size: 1.5em;
+      color: #ff4747;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+    .descriere {
+      color: #ccc;
+      line-height: 1.6;
+      font-size: 1.05em;
+      margin-bottom: 20px;
+    }
+    .butoane {
+      display: flex;
+      gap: 15px;
+    }
+    .butoane button {
+      padding: 10px 20px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .butoane .cos {
+      background: #ff4747;
+      color: #fff;
+    }
+    .butoane .cos:hover {
+      background: #ff5c5c;
+      transform: scale(1.05);
+    }
+    .butoane .back {
+      background: #333;
+      color: #fff;
+    }
+    .butoane .back:hover {
+      background: #444;
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" id="logo">
+      <img src="img/d-ink.png" alt="D-INK">
+    </div>
+  </header>
+
+  <div id="detalii-produs">
+    <h1>Se încarcă produsul...</h1>
+  </div>
+
+  <!-- Scripturi -->
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/ui.js"></script>
+
+  <script>
+    // Redirecționează la index când se apasă pe logo
+    document.getElementById("logo").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    // Citim ID-ul produsului din URL
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get("id"));
+
+    // Căutăm produsul în lista globală "produse"
+    const produs = produse.find(p => p.id === id);
+
+    const container = document.getElementById("detalii-produs");
+
+    if (!produs) {
+      container.innerHTML = "<h2>Produsul nu a fost găsit!</h2>";
+    } else {
+      container.innerHTML = `
+        <img src="${produs.imagine}" alt="${produs.nume}">
+        <div class="info">
+          <h1>${produs.nume}</h1>
+          <div class="pret">${produs.pret} RON</div>
+          <p class="descriere">${produs.detalii || "Nu există o descriere detaliată disponibilă pentru acest produs."}</p>
+          <div class="butoane">
+            <button class="cos" onclick="adaugaInCos(${produs.id})">🛒 Adaugă în coș</button>
+            <button class="back" onclick="window.location.href='index.html'">⬅ Înapoi</button>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
