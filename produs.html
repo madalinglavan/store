@@ -13,6 +13,7 @@
       margin: 0;
       padding: 0;
     }
+
     header {
       display: flex;
       align-items: center;
@@ -24,6 +25,7 @@
       top: 0;
       z-index: 100;
     }
+
     .logo img {
       height: 45px;
       cursor: pointer;
@@ -32,6 +34,7 @@
     .logo img:hover {
       transform: scale(1.05);
     }
+
     #detalii-produs {
       max-width: 1000px;
       margin: 60px auto;
@@ -42,18 +45,43 @@
       background: #151515;
       border-radius: 18px;
       box-shadow: 0 0 20px rgba(255, 0, 0, 0.15);
-      animation: fadeIn 0.5s ease-in-out;
+      min-height: 300px;
+      justify-content: center;
+      align-items: center;
     }
+
+    /* Loader */
+    .loader {
+      border: 6px solid #333;
+      border-top: 6px solid #ff4747;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     #detalii-produs img {
       width: 100%;
       max-width: 400px;
       border-radius: 14px;
       object-fit: cover;
+      box-shadow: 0 0 25px rgba(255, 71, 71, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+    #detalii-produs img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(255, 71, 71, 0.7);
+    }
+
     .info {
       flex: 1;
       min-width: 300px;
     }
+
     .info h1 {
       font-size: 1.8em;
       color: #fff;
@@ -62,22 +90,27 @@
       display: inline-block;
       padding-bottom: 5px;
     }
+
     .pret {
       font-size: 1.5em;
       color: #ff4747;
       font-weight: bold;
       margin: 15px 0;
     }
+
     .descriere {
       color: #ccc;
       line-height: 1.6;
       font-size: 1.05em;
       margin-bottom: 20px;
     }
+
     .butoane {
       display: flex;
       gap: 15px;
+      flex-wrap: wrap;
     }
+
     .butoane button {
       padding: 10px 20px;
       font-size: 1em;
@@ -86,14 +119,16 @@
       cursor: pointer;
       transition: 0.3s;
     }
+
     .butoane .cos {
       background: #ff4747;
       color: #fff;
     }
     .butoane .cos:hover {
       background: #ff5c5c;
-      transform: scale(1.05);
+      transform: scale(1.1) rotate(-2deg);
     }
+
     .butoane .back {
       background: #333;
       color: #fff;
@@ -102,9 +137,17 @@
       background: #444;
       transform: scale(1.05);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    @media(max-width:900px){
+      #detalii-produs {
+        flex-direction: column;
+        align-items: center;
+      }
     }
   </style>
 </head>
@@ -117,46 +160,94 @@
   </header>
 
   <div id="detalii-produs">
-    <h1>Se încarcă produsul...</h1>
+    <div class="loader"></div>
   </div>
 
-  <!-- Scripturi -->
+
+  <!-- Scripturile -->
   <script src="js/data.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
 
-  <script>
-    // Redirecționează la index când se apasă pe logo
-    document.getElementById("logo").addEventListener("click", () => {
-      window.location.href = "index.html";
-    });
+<script>
+const container = document.getElementById("detalii-produs");
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+const produs = produse.find(p => p.id === id);
 
-    // Citim ID-ul produsului din URL
-    const params = new URLSearchParams(window.location.search);
-    const id = parseInt(params.get("id"));
+function createSlider(imagini) {
+  let index = 0;
+  const slider = document.createElement("div");
+  slider.style.position = "relative";
+  slider.style.width = "100%";
+  slider.style.maxWidth = "400px";
 
-    // Căutăm produsul în lista globală "produse"
-    const produs = produse.find(p => p.id === id);
+  const imgEl = document.createElement("img");
+  imgEl.src = imagini[index];
+  imgEl.style.width = "100%";
+  imgEl.style.borderRadius = "14px";
+  imgEl.style.transition = "0.5s ease";
+  slider.appendChild(imgEl);
 
-    const container = document.getElementById("detalii-produs");
+  const btnPrev = document.createElement("button");
+  const btnNext = document.createElement("button");
+  btnPrev.textContent = "◀";
+  btnNext.textContent = "▶";
 
-    if (!produs) {
-      container.innerHTML = "<h2>Produsul nu a fost găsit!</h2>";
-    } else {
-      container.innerHTML = `
-        <img src="${produs.imagine}" alt="${produs.nume}">
-        <div class="info">
-          <h1>${produs.nume}</h1>
-          <div class="pret">${produs.pret} RON</div>
-          <p class="descriere">${produs.detalii || "Nu există o descriere detaliată disponibilă pentru acest produs."}</p>
-          <div class="butoane">
-            <button class="cos" onclick="adaugaInCos(${produs.id})">🛒 Adaugă în coș</button>
-            <button class="back" onclick="window.location.href='index.html'">⬅ Înapoi</button>
-          </div>
-        </div>
-      `;
-    }
-  </script>
+  [btnPrev, btnNext].forEach(btn => {
+    btn.style.position = "absolute";
+    btn.style.top = "50%";
+    btn.style.transform = "translateY(-50%)";
+    btn.style.background = "rgba(0,0,0,0.6)";
+    btn.style.color = "#fff";
+    btn.style.border = "none";
+    btn.style.padding = "8px 12px";
+    btn.style.cursor = "pointer";
+    btn.style.borderRadius = "6px";
+  });
+
+  btnPrev.style.left = "10px";
+  btnNext.style.right = "10px";
+
+  btnPrev.onclick = () => {
+    index = (index - 1 + imagini.length) % imagini.length;
+    imgEl.src = imagini[index];
+  };
+  btnNext.onclick = () => {
+    index = (index + 1) % imagini.length;
+    imgEl.src = imagini[index];
+  };
+
+  slider.appendChild(btnPrev);
+  slider.appendChild(btnNext);
+  return slider;
+}
+
+setTimeout(() => {
+  if(!produs) {
+    container.innerHTML = "<h2>Produsul nu a fost găsit!</h2>";
+  } else {
+    container.innerHTML = "";
+    const slider = createSlider(produs.imagini || [produs.imagine]);
+    const info = document.createElement("div");
+    info.className = "info fade-in";
+    info.innerHTML = `
+      <h1>${produs.nume}</h1>
+      <div class="pret">${produs.pret} RON</div>
+      <p class="descriere">${produs.detalii || "Nu există o descriere detaliată."}</p>
+      <div class="butoane">
+        <button class="cos" onclick="adaugaInCos(${produs.id})">🛒 Adaugă în coș</button>
+        <button class="back" onclick="window.location.href='index.html'">⬅ Înapoi</button>
+      </div>
+    `;
+    container.appendChild(slider);
+    container.appendChild(info);
+    setTimeout(() => document.querySelectorAll('.fade-in').forEach(el => el.style.opacity=1), 50);
+  }
+}, 400);
+</script>
+
 
 </body>
 </html>
