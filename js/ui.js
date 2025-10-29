@@ -230,3 +230,5 @@ if(searchBtn){
     suggestionsDiv.style.display = "none";
   });
 }
+
+

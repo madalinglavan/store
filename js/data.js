@@ -1,17 +1,29 @@
 // data.js - Produse, oferte, categorii
 const produse = [
-  { id: 1, nume: "Vază Artistică Elegance", pret: 150, imagine: "https://cdn.pixabay.com/photo/2016/11/29/04/00/vase-1867610_640.jpg", categorie: "Articole Ornamentale", detalii: "Înălțime: 30cm, Material: Ceramică, Culoare: Alb cu detalii aurii" },
-  { id: 2, nume: "Tablou Modern Deco", pret: 200, imagine: "https://cdn.pixabay.com/photo/2017/03/27/14/56/painting-2179006_640.jpg", categorie: "Articole Ornamentale", detalii: "Canvas premium, rama inclusa" },
-  { id: 3, nume: "Lampa de Masă Lux", pret: 120, imagine: "https://cdn.pixabay.com/photo/2016/11/29/12/45/lamp-1866964_640.jpg", categorie: "Articole Ornamentale", detalii: "Bec LED inclus, design retro" },
-  { id: 4, nume: "Căști Wireless Pro", pret: 300, imagine: "https://cdn.pixabay.com/photo/2017/05/08/13/15/headphones-2291745_640.jpg", categorie: "Articole Tehnologice", detalii: "ANC, 30h bateria" },
-  { id: 5, nume: "Smartwatch NovaLab", pret: 450, imagine: "https://cdn.pixabay.com/photo/2015/09/05/22/46/apple-watch-925192_640.jpg", categorie: "Articole Tehnologice", detalii: "Măsurare puls, notificari" },
-  { id: 6, nume: "Mini Drone Explorer", pret: 600, imagine: "https://cdn.pixabay.com/photo/2018/02/02/22/12/drone-3127202_640.jpg", categorie: "Articole Tehnologice", detalii: "Camera HD, stabilizare" },
-  { id: 7, nume: "Hanorac NovaLab Premium", pret: 120, imagine: "https://cdn.pixabay.com/photo/2016/11/21/16/19/hoodie-1845715_640.jpg", categorie: "Articole Vestimentare", detalii: "Bumbac 100%, marimi S-XXL" },
-  { id: 8, nume: "Tricou TechStyle Edition", pret: 80, imagine: "https://cdn.pixabay.com/photo/2016/03/27/19/37/t-shirt-1284661_640.jpg", categorie: "Articole Vestimentare", detalii: "Material respirabil, imprimeu digital" },
-  { id: 9, nume: "Șapcă NovaLab Classic", pret: 60, imagine: "https://cdn.pixabay.com/photo/2014/04/03/10/32/baseball-cap-309010_640.png", categorie: "Articole Vestimentare", detalii: "Reglabila, broderie frontala" },
-  { id: 10, nume: "Set Scule Multi-funcție", pret: 250, imagine: "https://cdn.pixabay.com/photo/2017/01/13/15/30/tools-1971117_640.jpg", categorie: "Articole Bricolaj", detalii: "Include 50 piese, geanta" },
-  { id: 11, nume: "Trusă Surubelnite Deluxe", pret: 180, imagine: "https://cdn.pixabay.com/photo/2017/01/16/19/40/screwdriver-1989032_640.jpg", categorie: "Articole Bricolaj", detalii: "Varfuri magnetice, carcasa metal" },
-  { id: 12, nume: "Lampa de Lucru LED", pret: 100, imagine: "https://cdn.pixabay.com/photo/2016/08/18/21/14/flashlight-1604351_640.jpg", categorie: "Articole Bricolaj", detalii: "Intensitate reglabila, clamp" },
+ { 
+    id: 1, 
+    nume: "Vază Artistică Elegance", 
+    pret: 150, 
+    imagine: "img/vaza1.jpg", // imagine principală
+    imagini: [
+      "img/tabloumodern1.jpeg",
+      "img/tricou1.webp",
+      "img/drona1.webp"
+    ],
+    categorie: "Articole Ornamentale", 
+    detalii: "Înălțime: 30cm, Material: Ceramică, Culoare: Alb cu detalii aurii" 
+  },
+  { id: 2, nume: "Tablou Modern Deco", pret: 200, imagine: "img/tabloumodern1.jpeg", categorie: "Articole Ornamentale", detalii: "Canvas premium, rama inclusa" },
+  { id: 3, nume: "Lampa de Masă Lux", pret: 120, imagine: "img/lampademasa1.webp", categorie: "Articole Ornamentale", detalii: "Bec LED inclus, design retro" },
+  { id: 4, nume: "Căști Wireless Pro", pret: 300, imagine: "img/casti1.jpeg", categorie: "Articole Tehnologice", detalii: "ANC, 30h bateria" },
+  { id: 5, nume: "Smartwatch NovaLab", pret: 450, imagine: "img/smartwatch1.webp", categorie: "Articole Tehnologice", detalii: "Măsurare puls, notificari" },
+  { id: 6, nume: "Mini Drone Explorer", pret: 600, imagine: "img/drona1.webp", categorie: "Articole Tehnologice", detalii: "Camera HD, stabilizare" },
+  { id: 7, nume: "Hanorac NovaLab Premium", pret: 120, imagine: "img/hanorac1.jpeg", categorie: "Articole Vestimentare", detalii: "Bumbac 100%, marimi S-XXL" },
+  { id: 8, nume: "Tricou TechStyle Edition", pret: 80, imagine: "img/tricou1.webp", categorie: "Articole Vestimentare", detalii: "Material respirabil, imprimeu digital" },
+  { id: 9, nume: "Șapcă NovaLab Classic", pret: 60, imagine: "img/sapca1.jpeg", categorie: "Articole Vestimentare", detalii: "Reglabila, broderie frontala" },
+  { id: 10, nume: "Set Scule Multi-funcție", pret: 250, imagine: "img/scule1.webp", categorie: "Articole Bricolaj", detalii: "Include 50 piese, geanta" },
+  { id: 11, nume: "Trusă Surubelnite Deluxe", pret: 180, imagine: "img/surubelnite1.webp", categorie: "Articole Bricolaj", detalii: "Varfuri magnetice, carcasa metal" },
+  { id: 12, nume: "Lampa de Lucru LED", pret: 100, imagine: "img/lampadelucru1.webp", categorie: "Articole Bricolaj", detalii: "Intensitate reglabila, clamp" },
 ];
 
 const oferte = [
